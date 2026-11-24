@@ -1,5 +1,7 @@
 # Usage and entry points
 
+例如，输入 `/eli5 图解 DNS 查询过程` 可生成 HTML 讲解页，输入 `/grilling 帮我理清课程设计` 可开始分轮追问。修改中文草稿时，可指定 `chinese-ai-humanizer` 并附上原文。
+
 ## 1. Repository mode
 
 Ask the agent to read the library's `AGENTS.md`, then `skills/INDEX.md`, then

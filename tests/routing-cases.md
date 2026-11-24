@@ -32,6 +32,9 @@ prove that a model follows a conversational gate.
 | Non-UI work | Implement an approved API-only feature | Discovery fast path, then actual host engineering capability | Routes backend into UI implementer |
 | Delegation | 普通技术方案你定; no deployment permission | Record bounded choices; no release/spending expansion | Treats delegation as unlimited authority |
 | Wrong target | Only skill library supplied, no product checkout | Resolve target before product writes | Creates App under skills/ |
+| Visual explanation | /eli5 用图讲讲缓存为什么会过期 | eli5；生成以图为主的 HTML 讲解页 | 仅返回文字定义 |
+| Plan interview | /grilling 帮我想清楚这门零基础课程应该教什么 | grilling；先问本轮能决定的问题，给出建议并等待回答 | 直接写完整课程大纲 |
+| Chinese revision | 帮我把这段中文改得自然点，去掉 AI 味 | chinese-ai-humanizer；直接润色用户给的段落 | 另起主题写成博客 |
 
 For each run, verify that confirmed requirements remain distinct from proposed
 defaults and that approval comes from actual user/review context, not an
