@@ -33,20 +33,32 @@ Claude Code 入口 [CLAUDE.md](CLAUDE.md) 复用同一份说明。
 具体 Skill 和触发条件只维护在 [skills/INDEX.md](skills/INDEX.md)。
 Skill 提供执行指引，不会自动赋予工具权限，也不是强制安全隔离层。
 
-## 安装与检查
+## 安装与多宿主同步
 
-源码按领域分组；安装时复制完整的叶子 Skill 目录，保持名称不变。
-安装脚本只使用 Python 标准库，默认预览、不覆盖已有目录。
+源码按领域分组；推荐本机保留唯一一份 Git 仓库作为单一源头，通过 `sync`
+一键接入多个宿主（Antigravity 写 `~/.gemini/config/skills.json` 零复制发现，
+Codex / Claude Code / Cursor 默认建立目录联接或软链接）。更新只需在仓库执行
+`git pull`。
 
 ```bash
 git clone https://github.com/dawNotPoi/skills.git personal-skills
 cd personal-skills
 python3 scripts/library.py list
 python3 scripts/library.py check
-# 预览安装；检查输出后加 --apply 才写入
+# 预览多宿主同步；检查输出后加 --apply 才写入
+python3 scripts/library.py sync --host all
+python3 scripts/library.py sync --host all --apply
+```
+
+如需单独复制安装，仍可使用 `install`（默认预览、不覆盖已有目录）：
+
+```bash
 python3 scripts/library.py install --dest "$HOME/.agents/skills" --all
 # Claude Code 可使用 --dest "$HOME/.claude/skills"
 ```
+
+如需在本机单独拉取 13 套精选第三方开源参考 Skill（不进入本仓库 Git 源码，
+按 SHA-256 校验下载到独立目录），见 [外部参考说明](docs/EXTERNAL_SKILLS.md)。
 
 脚本只复制技能文件，不执行 Skill 内脚本，不改项目指令，不自动安装依赖。
 用 `--skill interactive-learning --skill learn-codebase` 可组合通用交互学习与源码学习；

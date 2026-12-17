@@ -14,7 +14,30 @@ no target project is known, resolve the target before scaffolding or editing.
 If remote reading is unavailable, request a local checkout or file contents;
 do not claim the URL activated anything.
 
-## 2. Installed mode
+## 2. Multi-host sync (Recommended)
+
+Keep one local checkout (for example `E:\Code\skills`) as the single source of
+truth and sync all installed hosts from it:
+
+```bash
+# Preview multi-host sync (Antigravity skills.json + detected Codex/Claude/Cursor dirs)
+python3 scripts/library.py sync --host all
+python3 scripts/library.py sync --host all --apply
+
+# Or target a single host
+python3 scripts/library.py sync --host antigravity --apply
+python3 scripts/library.py sync --host codex --apply
+python3 scripts/library.py sync --host claude --apply
+```
+
+- **Antigravity**: registers `skills/<domain>` folders inside `~/.gemini/config/skills.json`
+  without copying files; `git pull` updates skills immediately.
+- **Codex / Claude Code / Cursor**: creates directory links/junctions by default
+  (pass `--mode copy` to copy instead), leaving unrelated third-party skills untouched.
+- **Optional external reference skills**: see [EXTERNAL_SKILLS.md](EXTERNAL_SKILLS.md)
+  to fetch the 13 SHA-256 verified community skills into a separate local directory.
+
+## 3. Standalone copy installation
 
 The source taxonomy is not a required host discovery layout. Install complete
 leaf folders directly under the host's configured skills location. From the
@@ -44,7 +67,7 @@ In installed mode the router uses the host's actual registry, or sibling skill
 metadata if file access is available. It does not require a copied root index.
 Missing peers remain missing; install or expose them explicitly when needed.
 
-## 3. Make it a project habit
+## 4. Make it a project habit
 
 Installing skills can make them discoverable but does not guarantee invocation
 on every request. For predictable project use, merge a short instruction into
@@ -64,7 +87,7 @@ or import every skill. Repository instructions are not system-level policy.
 Claude's root adapter uses `@AGENTS.md` to import only this library's bootstrap;
 that adapter does not automatically apply to other projects or remote URLs.
 
-## 4. Expected interaction
+## 5. Expected interaction
 
 A new feature with missing semantics should produce an evidence-backed summary,
 the next important decision, options, a recommendation, and a focused question.

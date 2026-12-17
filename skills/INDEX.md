@@ -10,6 +10,9 @@ selected skill. Paths are relative to this file, not the target project.
 | [development-discovery](development/development-discovery/SKILL.md) | 新项目、新功能；behavior, scope, state, permissions, or acceptance unclear | Guided decisions, spec and plan; readiness before code |
 | [project-agent-bootstrap](development/project-agent-bootstrap/SKILL.md) | 初始化/重构项目 Agent 入口；AGENTS.md、CLAUDE.md、Cursor/Claude/Codex 等规则职责或多宿主兼容不清 | One canonical project memory plus minimal host adapters; preserve existing rules and avoid prompt duplication |
 | [learn-codebase](development/learn-codebase/SKILL.md) | 学习源码、熟悉仓库、解释执行链路 | Evidence-backed understanding; not a mandatory lesson before every feature |
+| [spec-driven-workflow](development/spec-driven-workflow/SKILL.md) | 按方案开发、长讨论沉淀、变更记录与受控提交 | Spec-first engineering loop, discussion logs, change records, user-confirmed commits |
+| [code-review-gate](development/code-review-gate/SKILL.md) | 提交前代码审查、Review diff、静态 UI 复核 | Structured static review findings separated from runtime/visual verification evidence |
+| [react-component-architecture](development/react-component-architecture/SKILL.md) | React 页面/复合组件新建、拆分、目录重构 | PascalCase component packages, single-export index.tsx, co-located private logic, pure TS engines |
 | [product-ui-discovery](ui/product-ui-discovery/SKILL.md) | UI tasks, navigation, content, or screen states unclear | UI brief; reuse existing product decisions |
 | [ui-direction-designer](ui/ui-direction-designer/SKILL.md) | 视觉方向、界面风格尚未确定 | Direction options and recommendation; no production code |
 | [design-system-builder](ui/design-system-builder/SKILL.md) | 统一主题、tokens、组件契约 | System contract; code only with implementation authorization |

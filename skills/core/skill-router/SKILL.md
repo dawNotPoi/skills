@@ -25,6 +25,23 @@ There are two supported modes:
   Installing only the router does not install specialists. Name missing skills
   and the resulting limitation; do not claim to load or execute them.
 
+## Local-first sync and fallback
+
+- When the user asks to sync or update their skills library, locate the local
+  checkout (commonly `E:\Code\skills` or the directory registered in the host's
+  `skills.json`/symlink), run `git pull`, and re-run
+  `python3 scripts/library.py sync --host all --apply` if directory hosts need
+  new skills linked.
+- On a fresh machine where the library is not yet installed locally, offer the
+  one-line setup (`git clone https://github.com/dawNotPoi/skills.git` followed
+  by `python3 scripts/library.py sync --host all --apply`), or fall back to
+  reading `AGENTS.md` -> `skills/INDEX.md` -> the selected `SKILL.md` from the
+  remote repository in read-only mode.
+- Optional third-party reference skills (tracked in `presets/external-skills.json`
+  and cached in a separate local directory such as `E:\Code\external-skills`)
+  are loaded strictly on demand for matching tasks and never override target
+  project rules.
+
 ## Choose the next step
 
 1. Classify intent: learning, discovery, design, implementation, review, or

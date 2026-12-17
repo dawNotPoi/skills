@@ -15,6 +15,19 @@ drift into duplicated prompt stacks.
 Use its guided-learning mode only when learning is the user's goal. Existing
 feature work normally needs a narrow repository inspection, not a full lesson.
 
-After readiness, hand UI work to the relevant UI skill and non-UI work to the
-host's available engineering capabilities. This family currently contains no
-generic production-code executor.
+[spec-driven-workflow](spec-driven-workflow/SKILL.md) keeps specs/PRDs as the
+single source of truth across feature delivery, distills long discussions into
+module discussion logs, enforces coding discipline, and gates commits behind
+explicit user approval.
+
+[code-review-gate](code-review-gate/SKILL.md) provides a pre-commit static code
+and UI review checklist that strictly separates static review findings from
+build, runtime, or visual verification evidence.
+
+[react-component-architecture](react-component-architecture/SKILL.md) defines a
+layered React packaging convention using PascalCase component folders, single
+default-export `index.tsx` entries, co-located private hooks/models/styles, and
+pure TypeScript domain engines separated from React hooks.
+
+After readiness, combine `spec-driven-workflow` and `code-review-gate` with
+the relevant UI or engineering specialist skills.

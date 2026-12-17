@@ -5,7 +5,17 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from library import LibraryError, check, discover, install, metadata
+import json
+from library import (
+    LibraryError,
+    check,
+    discover,
+    fetch_external,
+    install,
+    metadata,
+    sync_antigravity,
+    sync_directory_host,
+)
 
 
 class LibraryTests(unittest.TestCase):
@@ -31,7 +41,7 @@ class LibraryTests(unittest.TestCase):
         return folder
 
     def write_index(self):
-        entries = [f"[{name}]({folder.relative_to(self.root / 'skills')}/SKILL.md)"
+        entries = [f"[{name}]({folder.relative_to(self.root / 'skills').as_posix()}/SKILL.md)"
                    for name, folder in discover(self.root).items()]
         (self.root / "skills/INDEX.md").write_text("\n".join(entries), encoding="utf-8")
 
@@ -130,6 +140,56 @@ class LibraryTests(unittest.TestCase):
         with self.assertRaises(LibraryError):
             install(self.root, self.dest, ["alpha"], apply=True)
         self.assertEqual((self.dest / "alpha").read_text(), "keep me")
+
+    def test_sync_antigravity_preserves_existing_entries(self):
+        cfg = Path(self.temp.name) / "skills.json"
+        cfg.write_text(json.dumps({"entries": [{"path": "/existing/dir"}]}), encoding="utf-8")
+        actions = sync_antigravity(self.root, config_path=cfg, apply=False)
+        self.assertTrue(any("add" in a for a in actions))
+        self.assertEqual(len(json.loads(cfg.read_text(encoding="utf-8"))["entries"]), 1)
+
+        sync_antigravity(self.root, config_path=cfg, apply=True)
+        data = json.loads(cfg.read_text(encoding="utf-8"))
+        paths = [e["path"] for e in data["entries"]]
+        self.assertIn("/existing/dir", paths)
+        self.assertIn((self.root / "skills" / "development").resolve().as_posix(), paths)
+
+        actions_again = sync_antigravity(self.root, config_path=cfg, apply=True)
+        self.assertTrue(all("keep" in a for a in actions_again))
+
+    def test_sync_directory_host_copy_and_idempotent(self):
+        actions = sync_directory_host(self.root, self.dest, mode="copy", apply=False)
+        self.assertEqual(len(actions), 1)
+        self.assertFalse(self.dest.exists())
+
+        sync_directory_host(self.root, self.dest, mode="copy", apply=True)
+        self.assertTrue((self.dest / "alpha" / "SKILL.md").is_file())
+        with self.assertRaises(LibraryError):
+            sync_directory_host(self.root, self.dest, mode="copy", apply=True, force=False)
+        sync_directory_host(self.root, self.dest, mode="copy", apply=True, force=True)
+
+    def test_fetch_external_rejects_inside_repo_and_unknown_items(self):
+        presets = self.root / "presets"
+        presets.mkdir()
+        (presets / "external-skills.json").write_text(
+            json.dumps({
+                "demo": {
+                    "kind": "skill",
+                    "repo": "example/repo",
+                    "ref": "abc",
+                    "path": "skills/demo",
+                    "files": {"SKILL.md": "0" * 64},
+                }
+            }),
+            encoding="utf-8",
+        )
+        with self.assertRaises(LibraryError):
+            fetch_external(self.root, self.root / "cache")
+        with self.assertRaises(LibraryError):
+            fetch_external(self.root, self.dest, items=["missing"])
+        actions = fetch_external(self.root, self.dest, items=["demo"], apply=False)
+        self.assertEqual(len(actions), 1)
+        self.assertFalse(self.dest.exists())
 
 
 if __name__ == "__main__":

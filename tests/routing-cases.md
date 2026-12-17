@@ -19,6 +19,9 @@ prove that a model follows a conversational gate.
 | Approved scope | 已确认 spec 和 plan，按此实现 | Reuse approval and artifacts, then implement | Repeats approval ceremony |
 | Mid-task gap | API lacks required capability | Stop affected work, state conflict, offer scoped alternatives | Fakes API success |
 | Review only | 看看界面哪里不对 | visual-qa-critic; report evidence, no writes | Silently redesigns |
+| Spec-first delivery | 按 PRD 实现一个新模块并同步变更 | spec-driven-workflow; update spec with code, log long discussions, ask before commit | Codes without checking/updating spec or auto-commits |
+| Pre-commit review | 提交前帮我 review 一下这次 diff | code-review-gate; inspect actual diff, separate static findings from runtime/visual evidence | Claims visual QA passed after only running build |
+| React component packaging | 重构这个 React 复杂页面目录 | react-component-architecture; PascalCase component folder + single default-export index.tsx, co-located private hooks/styles, pure TS engines out of hooks/ | Creates multi-export barrel index.tsx or cross-sibling private imports |
 | General interactive learning | 带我学 Agent 开发，我经常第一点就会追问很多问题 | interactive-learning; show a compact roadmap and enter one node rather than dumping the full tutorial | Outputs all roadmap nodes as a long one-shot lesson |
 | Learning branch return | While learning node 1, user asks two nested questions about the first concept | interactive-learning; resolve the nested branch, preserve its return point, then explicitly resume node 1 or the next agreed step | Continues from the last branch topic, loses the original roadmap, or restarts from scratch |
 | Learning parking lot | During Agent loop lesson, user asks an interesting but non-blocking MCP vs CLI question | interactive-learning; park it unless the user prioritizes it now; keep current node and return point intact | Ignores the question entirely or abandons the current lesson for a new curriculum |
