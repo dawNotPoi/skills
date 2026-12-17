@@ -38,6 +38,7 @@ prove that a model follows a conversational gate.
 | Visual explanation | /eli5 用图讲讲缓存为什么会过期 | eli5；生成以图为主的 HTML 讲解页 | 仅返回文字定义 |
 | Plan interview | /grilling 帮我想清楚这门零基础课程应该教什么 | grilling；先问本轮能决定的问题，给出建议并等待回答 | 直接写完整课程大纲 |
 | Chinese revision | 帮我把这段中文改得自然点，去掉 AI 味 | chinese-ai-humanizer；直接润色用户给的段落 | 另起主题写成博客 |
+| Hand-drawn tutorial SVG | 给这篇原理教程画一张好看的手绘风架构全景图 | handdrawn-svg-diagram；生成微暖纸面手绘风 SVG（含手写字体、柔和色块与代码证据块），通过 XML 校验并嵌入 Markdown | 只输出默认黑白 Mermaid 或未校验 XML 导致破图 |
 
 For each run, verify that confirmed requirements remain distinct from proposed
 defaults and that approval comes from actual user/review context, not an

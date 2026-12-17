@@ -22,6 +22,7 @@ selected skill. Paths are relative to this file, not the target project.
 | [eli5](core/eli5/SKILL.md) | 给零基础读者画图讲清一个概念或过程 | 大图、少量文字的 HTML 讲解页 |
 | [grilling](core/grilling/SKILL.md) | 希望通过追问厘清想法、检验方案或决定 | 按决策依赖分轮提问，每题给出建议并等待回答 |
 | [chinese-ai-humanizer](writing/chinese-ai-humanizer/SKILL.md) | 润色中文、去掉 AI 腔 | 修改原稿中的套话、标点和不自然的表达 |
+| [handdrawn-svg-diagram](writing/handdrawn-svg-diagram/SKILL.md) | 教程/博客配图、手绘架构图、原理流程图、极简数据对比 SVG | 微暖纸面手绘风架构 SVG 与极简编辑风数据图，严格 XML 校验后嵌入 Markdown |
 
 ## Routing rules
 
