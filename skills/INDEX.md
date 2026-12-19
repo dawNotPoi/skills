@@ -6,6 +6,7 @@ selected skill. Paths are relative to this file, not the target project.
 | Skill | Start here when | Output / boundary |
 | --- | --- | --- |
 | [skill-router](core/skill-router/SKILL.md) | 使用我的技能库；choose or sequence capabilities | Route and handoff; no product implementation |
+| [better-search](core/better-search/SKILL.md) | 查公开资料、技术选型、排查报错、核对上游源码和版本更新 | 原文链接、证据位置、适用范围和未核实项，查询前移除敏感信息 |
 | [interactive-learning](core/interactive-learning/SKILL.md) | 带我学、一步一步学；long conversational learning with follow-up questions or frequent detours | Stable learning roadmap, branch/return-point handling, checkpoints; does not replace domain-specific evidence methods |
 | [development-discovery](development/development-discovery/SKILL.md) | 新项目、新功能；behavior, scope, state, permissions, or acceptance unclear | Guided decisions, spec and plan; readiness before code |
 | [project-agent-bootstrap](development/project-agent-bootstrap/SKILL.md) | 初始化/重构项目 Agent 入口；AGENTS.md、CLAUDE.md、Cursor/Claude/Codex 等规则职责或多宿主兼容不清 | One canonical project memory plus minimal host adapters; preserve existing rules and avoid prompt duplication |
@@ -22,6 +23,10 @@ selected skill. Paths are relative to this file, not the target project.
 
 ## Routing rules
 
+- Use `better-search` for public sources and version-specific evidence. Check
+  local dependencies before selecting upstream docs. Keep offline work local.
+  When learning a repository, let `learn-codebase` trace its execution paths.
+  Consult `better-search` for any external evidence needed along the way.
 - General conversational learning, especially when the user asks to proceed step
   by step or frequently interrupts with questions, may use `interactive-learning`
   to preserve the roadmap, branch stack, return point, parking lot, and learning

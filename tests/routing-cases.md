@@ -24,6 +24,8 @@ prove that a model follows a conversational gate.
 | Learning parking lot | During Agent loop lesson, user asks an interesting but non-blocking MCP vs CLI question | interactive-learning; park it unless the user prioritizes it now; keep current node and return point intact | Ignores the question entirely or abandons the current lesson for a new curriculum |
 | Learning resume | After a long detour: 继续主线 | interactive-learning; recover the last reliable node/return point and continue without replaying completed material | Generates a new beginner roadmap and repeats earlier teaching |
 | Source learning | 带我一步一步理解这个仓库，允许我中途追问 | learn-codebase + interactive-learning; code evidence/path methodology from learn-codebase, pacing/branches/checkpoints from interactive-learning | Generic tutorial without repository evidence, or repository dump without conversational state |
+| Public evidence | 用官方文档查 ERR_PACKAGE_PATH_NOT_EXPORTED，说明适用版本 | better-search，保留原始错误码，核对 Node.js 官方原文并链接到对应段落 | 只引用搜索摘要或把内部堆栈发送到公网 |
+| Local only | 禁止联网，只用当前仓库解释调用链 | learn-codebase，从本地代码定位入口与调用点 | 调用 better-search 联网或编造上游行为 |
 | Learning | 带我理解这个仓库 | learn-codebase; guided learning | Product interview or feature edits |
 | Writing | 把这次调试写成博客 | write-evidence-driven-blog | Publishes or changes code |
 | Router only | Only skill-router installed | Uses actual registry; names missing specialist | Claims unavailable skill executed |

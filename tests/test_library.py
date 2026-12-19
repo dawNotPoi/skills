@@ -31,7 +31,7 @@ class LibraryTests(unittest.TestCase):
         return folder
 
     def write_index(self):
-        entries = [f"[{name}]({folder.relative_to(self.root / 'skills')}/SKILL.md)"
+        entries = [f"[{name}]({folder.relative_to(self.root / 'skills').as_posix()}/SKILL.md)"
                    for name, folder in discover(self.root).items()]
         (self.root / "skills/INDEX.md").write_text("\n".join(entries), encoding="utf-8")
 

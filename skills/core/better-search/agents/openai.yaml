@@ -1,0 +1,4 @@
+interface:
+  display_name: "Better Search"
+  short_description: "跨语言查证原文、排查代码问题、追踪源码与比较技术方案"
+  default_prompt: "用 $better-search 搜索并核实资料，给出带原文链接的中文结论。"

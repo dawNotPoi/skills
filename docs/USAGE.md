@@ -44,6 +44,24 @@ In installed mode the router uses the host's actual registry, or sibling skill
 metadata if file access is available. It does not require a copied root index.
 Missing peers remain missing; install or expose them explicitly when needed.
 
+### Better Search
+
+需要查证公开信息时，可以直接提问，例如
+`$better-search 对比两个框架的迁移成本，给出官方依据和已知限制`。
+只安装这个能力时，保留完整目录。脚本使用 Node.js 20.3+，
+随附 [oh-my-search Core 0.4.2 的 MIT 许可](../skills/core/better-search/vendor/oh-my-search/LICENSE)。
+默认使用匿名请求，运行前请移除查询里的密钥、内部代码和个人信息。
+
+```bash
+python3 scripts/library.py install --dest "$HOME/.agents/skills" --skill better-search --apply
+node skills/core/better-search/scripts/search.mjs --help
+node skills/core/better-search/scripts/search.mjs search "ERR_PACKAGE_PATH_NOT_EXPORTED" --mode code --domain nodejs.org --json
+node --test tests/better-search.test.mjs
+```
+
+搜索结果是候选资料。回答前要打开原文，核对版本、发布时间和适用范围。
+更多用法见[搜索操作指南](../skills/core/better-search/references/search.md)。
+
 ## 3. Make it a project habit
 
 Installing skills can make them discoverable but does not guarantee invocation
